@@ -45,7 +45,7 @@
   const groups = [
     '.section-head p', '.grid > .card', '.people > .who', '.rows > li', '.domain-list > li', '.facts > div',
     '.proj .grid > div', '#how .grid > div', '#story .grid > div', '#domains .grid > *', '#reach .grid > div',
-    '.empty', '.closing__links .grid > div', '.closing__cta .btn', '.closing__cta .t-lead', '.footer__legal',
+    '.mates > .mate', '.who-we > *', '.mates__label', '.empty', '.closing__links .grid > div', '.closing__cta .btn', '.closing__cta .t-lead', '.footer__legal',
   ];
   document.querySelectorAll(groups.join(',')).forEach(el => {
     if (el.closest('.hero') || el.closest('[data-moment]')) return;
@@ -120,7 +120,7 @@
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
-  const hot = 'a, button, .card, .who, [role="button"]';
+  const hot = 'a, button, .card, .who, .mate, [role="button"]';
   document.addEventListener('pointerover', e => { if (e.target.closest(hot)) d.classList.add('fx-hot'); });
   document.addEventListener('pointerout', e => { if (e.target.closest(hot) && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(hot))) d.classList.remove('fx-hot'); });
   document.addEventListener('pointerdown', () => d.classList.add('fx-press'));
@@ -137,7 +137,7 @@
   });
 
   /* ---------- card spotlight: a cyan light follows the pointer across cards and people ---------- */
-  document.querySelectorAll('.card, .who, .empty, .pane').forEach(c => {
+  document.querySelectorAll('.card, .who, .mate, .empty, .pane').forEach(c => {
     c.classList.add('fx-spot');
     c.addEventListener('pointermove', e => {
       const r = c.getBoundingClientRect();

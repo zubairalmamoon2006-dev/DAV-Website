@@ -5,6 +5,9 @@ import math, random, pathlib
 
 ROOT = pathlib.Path(__file__).parent
 EMAIL = "heads.davteam@gmail.com"
+import hashlib as _h, pathlib as _p
+def _v(f): return _h.md5((_p.Path(__file__).parent / f).read_bytes()).hexdigest()[:8]
+
 IG = "https://www.instagram.com/dav_team.iitb"
 LI = "https://www.linkedin.com/company/dav-team-iit-bombay/"
 LINKTREE = "https://linktr.ee/dav_team"
@@ -158,6 +161,7 @@ SCRIPTS = """<script type="module" src="assets/system.js"></script>
 <script defer src="js/intro.js"></script>
 <script defer src="js/mesh.js"></script>
 <script defer src="js/fx.js"></script>
+<script defer src="js/banner.js"></script>
 </body>
 </html>
 """
@@ -169,6 +173,8 @@ def page(fname, title, desc, ogdesc, body, close, cur=None, moment=False, css=""
                        intro_head=INTRO_HEAD if intro else "<script>document.documentElement.classList.add('intro-done')</script>",
                        intro_body=INTRO_BODY if intro else "")
     html += nav(cur) + '\n<main id="top">\n' + body + '\n</main>\n\n' + footer(*close) + SCRIPTS
+    for f in ("css/site.css", "js/intro.js", "js/mesh.js", "js/fx.js", "js/banner.js"):
+        html = html.replace(f'"{f}"', f'"{f}?v={_v(f)}"')
     (ROOT / fname).write_text(html)
 
 
@@ -335,6 +341,44 @@ page("index.html", "DAV Team: data tools for IIT Bombay students",
      home, ("Explore our tools", "Free for every IIT Bombay student, built by students."), moment=True, css=home_css, intro=True)
 
 
+
+# ---------- team cards (About #team and Team #people) ----------
+TEAM_HEADS = [("Rakshana Sundaram", "https://www.linkedin.com/in/rakshana-sundaram05"),
+              ("Shrestha Khatri", "https://www.linkedin.com/in/shrestha-khatri-57a887315")]
+TEAM_ANALYSTS = [("Aryan Chauhan", "https://www.linkedin.com/in/aryan-chauhan-571776az/"),
+                 ("Ayush Deshmukh", "https://www.linkedin.com/in/ayush-deshmukh-bb6a8a379/"),
+                 ("Vedant Iyengar", "https://www.linkedin.com/in/vedant-iyengar-046781397/"),
+                 ("Harsh Prajapat", "https://www.linkedin.com/in/harsh-prajapat-a39341386/"),
+                 ("Ummehani Chakkiwala", "https://www.linkedin.com/in/ummehani-chakkiwala-502b1136b/"),
+                 ("Vishakha Arekar", "https://www.linkedin.com/in/vishakha-arekar-8b5a53372/"),
+                 ("Zubair Al-Mamoon", "https://www.linkedin.com/in/zubair-al-mamoon-493353367/")]
+ICON_IN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>'
+ICON_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>'
+
+
+def mate(name, role, url):
+    first = name.split()[0]
+    slug = first.lower()
+    ini = "".join(w[0] for w in name.replace("-", " ").split()[:2])
+    return f"""          <article class="mate">
+            <span class="mate__face" data-ini="{ini}"><img src="img/team/{slug}.jpg" alt="{name}" loading="lazy" width="480" height="480" onerror="this.remove()"></span>
+            <h3 class="mate__name">{name}</h3>
+            <p class="mate__role">{role}</p>
+            <div class="mate__links"><a href="{url}" target="_blank" rel="noopener" aria-label="{name} on LinkedIn">{ICON_IN}</a><a href="mailto:{EMAIL}?subject=For%20{first}" aria-label="Email {first} through the team inbox">{ICON_MAIL}</a></div>
+          </article>
+"""
+
+
+def team_block():
+    return f"""      <p class="mates__label t-label">Team heads</p>
+      <div class="mates mates--heads">
+{''.join(mate(n, "Head", u) for n, u in TEAM_HEADS)}      </div>
+      <p class="mates__label t-label">Team members</p>
+      <div class="mates">
+{''.join(mate(n, "Data Analyst", u) for n, u in TEAM_ANALYSTS)}      </div>
+"""
+
+
 # ---------- ABOUT ----------
 DOMAINS = ["Data analytics", "Data visualization", "Machine learning and deep learning", "Web scraping and data collection",
            "Data engineering and pipelines", "AI and LLM integration", "Information retrieval and search"]
@@ -363,6 +407,16 @@ about = f"""  <section class="hero hero--statement" data-enter data-mesh="1" ari
     </div></div>
   </section>
 
+  <section class="section" id="team" aria-labelledby="team-h">
+    <div class="wrap">
+      <div class="who-we">
+        <p class="t-label who-we__label">Who we are</p>
+        <h2 id="team-h">About the <span class="accent">DAV Team</span></h2>
+        <p class="who-we__text">We are the <strong>Data Analytics and Visualization (DAV) Team</strong>, a part of the Undergraduate Academic Council (UGAC) at IIT Bombay. Since its inception in 2018, the DAV Team is an interdisciplinary group dedicated to helping students make better academic decisions. We build tools, dashboards and reports that make information about courses, grading trends, semester planning and other academic opportunities easier to understand and use. We also work with academic and institute bodies to analyse institutional data and develop solutions that benefit the student community. At the same time, the team offers students the opportunity to work on real-world data science projects, learn practical skills, and create resources that make a meaningful difference to campus life.</p>
+      </div>
+{team_block()}    </div>
+  </section>
+
   <section class="section" id="story" aria-labelledby="story-h">
     <div class="wrap">
       <div class="section-head"><h2 id="story-h">Why DAV exists. <span class="muted">A training ground that ships real tools.</span></h2></div>
@@ -371,7 +425,7 @@ about = f"""  <section class="hero hero--statement" data-enter data-mesh="1" ari
           <p class="t-lead">The team was set up to put IIT Bombay&rsquo;s data to work: course selection, semester planning and grading trends, answered with numbers instead of hearsay.</p>
           <p>Our mission is to give the student community insight it can act on, and to give our own analysts rigorous, hands-on experience in data analytics, machine learning and RAG, so they leave ready for data work anywhere.</p>
         </div>
-        <div class="span-7 start-6 frame--banner"><img src="img/banner.jpg" alt="The DAV Team banner: the wordmark over a cyan network mesh and a bar and line chart" loading="lazy" width="1920" height="1080"></div>
+        <div class="span-7 start-6 frame--banner" data-live-banner><img src="img/banner.jpg" alt="The DAV Team banner: the wordmark over a cyan network mesh and a bar and line chart" loading="lazy" width="1920" height="1080"></div>
       </div>
     </div>
   </section>
@@ -590,10 +644,8 @@ team = f"""  <section class="hero hero--statement" data-enter data-mesh="1" aria
 
   <section class="section" id="people" aria-labelledby="people-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="people-h">Team heads and analysts. <span class="muted">Tap a name for their LinkedIn.</span></h2></div>
-      <div class="grid people">
-{''.join(person(n, r, u, "span-4") for n, r, u in HEADS)}{''.join(person(n, "Data Analyst", u, "span-4") for n, u in ANALYSTS)}      </div>
-    </div>
+      <div class="section-head"><h2 id="people-h">Team heads and analysts. <span class="muted">Two heads, seven data analysts.</span></h2></div>
+{team_block()}    </div>
   </section>
 
   <section class="section ground-surface" id="reach" aria-labelledby="reach-h">
@@ -610,7 +662,7 @@ team = f"""  <section class="hero hero--statement" data-enter data-mesh="1" aria
           <a class="big" href="{LI}">LinkedIn, DAV Team IIT Bombay</a>
           <a class="big" href="{LINKTREE}">Linktree, every link</a>
         </div></div>
-        <div class="span-7 start-6 frame--banner"><img src="img/banner.jpg" alt="The DAV Team banner: the wordmark over a cyan network mesh and a bar and line chart" loading="lazy" width="1920" height="1080"></div>
+        <div class="span-7 start-6 frame--banner" data-live-banner><img src="img/banner.jpg" alt="The DAV Team banner: the wordmark over a cyan network mesh and a bar and line chart" loading="lazy" width="1920" height="1080"></div>
       </div>
     </div>
   </section>

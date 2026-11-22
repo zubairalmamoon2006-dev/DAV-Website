@@ -206,3 +206,70 @@ html.fx-cursor .fx-spot:hover::before { opacity: 1; }
 
 /* the hero's words leave smoothly as you scroll (fx.js sets translate and opacity) */
 .hero__c, .hero__in > div:first-child { will-change: translate, opacity; }
+
+/* ---------- live banner (js/banner.js): the team banner drawn live over the static image ---------- */
+.bn { position: relative; overflow: hidden; }
+.bn__stage { position: absolute; left: 0; top: 0; pointer-events: none; }
+.bn__cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bn > img { transition: opacity .5s ease; }
+.bn.is-live > img { opacity: 0; }
+.bn__stage { opacity: 0; transition: opacity .5s ease; }
+.bn.is-live .bn__stage { opacity: 1; }
+.bn { cursor: crosshair; }
+.bn__copy { position: absolute; left: calc(var(--k) * 150px); top: calc(var(--k) * 330px); width: calc(var(--k) * 900px); }
+.bn__meta { position: absolute; left: calc(var(--k) * 150px); top: calc(var(--k) * 150px); font: 500 calc(var(--k) * 22px)/1 "JetBrains Mono", monospace; color: #3fd3d0; letter-spacing: .06em; opacity: .85; }
+.bn__copy .bn__meta { left: 0; top: calc(var(--k) * -180px); }
+.bn__mark { position: relative; display: block; width: calc(var(--k) * 780px); }
+.bn__mark img { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 calc(var(--k) * 40px) rgba(63,211,208,.25)); }
+.bn__shine { position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 35%, rgba(190,255,253,.95) 50%, transparent 65%) no-repeat;
+  background-size: 250% 100%; background-position: 140% 0;
+  -webkit-mask: url(../img/dav-wordmark.png) center / 100% 100% no-repeat; mask: url(../img/dav-wordmark.png) center / 100% 100% no-repeat;
+  animation: bn-shine 5s ease-in-out 1.2s infinite; }
+@keyframes bn-shine { 0% { background-position: 140% 0; } 40%, 100% { background-position: -40% 0; } }
+.bn__sub { margin-top: calc(var(--k) * 34px); display: flex; align-items: center; gap: calc(var(--k) * 22px); font: 500 calc(var(--k) * 38px)/1.2 "Host Grotesk", sans-serif; letter-spacing: .01em; color: #eef4f4; }
+.bn__sub i { display: block; width: calc(var(--k) * 56px); height: max(1px, calc(var(--k) * 3px)); background: #3fd3d0; box-shadow: 0 0 calc(var(--k) * 14px) #3fd3d0; border-radius: 2px; }
+.bn__tag { display: block; margin-top: calc(var(--k) * 64px); max-width: calc(var(--k) * 640px); font: 400 calc(var(--k) * 34px)/1.35 "Host Grotesk", sans-serif; color: #b4bdbd; }
+.bn__tag b { color: #5fe3e0; font-weight: 500; }
+
+/* ---------- About the DAV Team: intro and team cards ---------- */
+.who-we { max-width: 960px; margin-bottom: var(--s-8, 64px); }
+.who-we__label { color: var(--p-accent); letter-spacing: .14em; text-transform: uppercase; font-weight: 600; margin-bottom: var(--s-3, 12px); }
+.who-we h2 { font: 600 clamp(36px, 5vw, 60px)/1.05 var(--font-display); letter-spacing: -0.02em; margin: 0 0 var(--s-5, 24px); }
+.who-we h2 .accent { color: var(--p-accent); }
+.who-we__text { color: #b4bdbd; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.7; max-width: 72ch; }
+.who-we__text strong { color: #eef4f4; font-weight: 600; }
+.mates__label { text-align: center; color: var(--p-accent); letter-spacing: .16em; text-transform: uppercase; font-weight: 600; margin: var(--s-8, 56px) 0 var(--s-5, 24px); }
+.mates__label:first-of-type { margin-top: 0; }
+.mates { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.mate { position: relative; flex: 0 1 236px; display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 26px 18px 22px; border-radius: var(--r-lg); background: var(--p-surface, #121819); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06);
+  transition: transform 350ms cubic-bezier(.2, .7, .2, 1), box-shadow 350ms; }
+.mate:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px rgb(63 211 208 / .4), 0 18px 44px -22px rgb(63 211 208 / .5); }
+.mate__face { position: relative; width: 120px; height: 120px; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
+  background: linear-gradient(140deg, #3fd3d0, #1f6f6d); box-shadow: 0 0 0 3px #0b0e0f, 0 0 0 5px rgb(63 211 208 / .55); margin-bottom: 16px; }
+.mate__face::before { content: attr(data-ini); font: 600 34px/1 var(--font-display); color: #0b0e0f; }
+.mate__face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 500ms cubic-bezier(.2, .7, .2, 1); }
+.mate:hover .mate__face img { transform: scale(1.06); }
+.mate__name { font: 600 18px/1.3 var(--font-display); margin: 0; color: #eef4f4; }
+.mate__role { color: #9aa6a6; font-size: 15px; margin: 4px 0 14px; }
+.mate__links { display: flex; gap: 10px; margin-top: auto; }
+.mate__links a { position: relative; z-index: 1; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; color: var(--p-accent);
+  background: rgb(63 211 208 / .08); box-shadow: inset 0 0 0 1px rgb(63 211 208 / .25); transition: background 200ms, color 200ms; }
+.mate__links a:hover, .mate__links a:focus-visible { background: var(--p-accent); color: #0b0e0f; }
+.mate__links svg { width: 18px; height: 18px; }
+@media (max-width: 559px) { .mates { gap: 12px; } .mate { flex-basis: calc(50% - 6px); padding: 20px 10px 18px; } .mate__face { width: 92px; height: 92px; } .mate__name { font-size: 16px; } }
+
+/* ---------- no section ever overlaps the next ----------
+   The kit fixes each section at one screen tall from 1280px up, so a section with more content than a
+   screen (the team cards, the About intro) spilled over the next one. From 1280px up, as on a tablet,
+   a section is at least its screens tall and grows with its content. */
+@media (min-width: 1280px) {
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing {
+    height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
+  }
+  :where(main > :is(section, .section):not(.hero, .section--hero), footer.closing) { display: flex; flex-direction: column; }
+  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+}
+
+main > :is(.hero, .section--hero) { overflow: clip; }
