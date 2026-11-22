@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#050708}
+#s{position:relative;width:1920px;height:1080px;overflow:hidden;background:
+ radial-gradient(900px 700px at 74% 46%, rgba(42,157,155,.20), transparent 70%),
+ radial-gradient(700px 500px at 12% 8%, rgba(63,211,208,.10), transparent 70%),
+ linear-gradient(180deg,#06090a,#030505)}
+canvas{position:absolute;inset:0}
+.copy{position:absolute;left:150px;top:330px;width:900px}
+.copy img{width:780px;display:block;filter:drop-shadow(0 0 40px rgba(63,211,208,.25))}
+.sub{margin-top:34px;font:500 38px/1.2 "Host Grotesk";letter-spacing:.01em;color:#eef4f4;display:flex;align-items:center;gap:22px}
+.sub i{display:block;width:56px;height:3px;background:#3fd3d0;box-shadow:0 0 14px #3fd3d0;border-radius:2px}
+.tag{margin-top:64px;font:400 34px/1.35 "Host Grotesk";color:#b4bdbd;max-width:640px}
+.tag b{color:#5fe3e0;font-weight:500}
+.meta{position:absolute;left:150px;top:150px;font:500 22px/1 "JetBrains Mono";color:#3fd3d0;letter-spacing:.06em;opacity:.85}
+</style></head><body><div id="s"><canvas id="c" width="1920" height="1080"></canvas>
+<div class="meta">UGAC · IIT BOMBAY</div>
+<div class="copy"><img src="../img/dav-wordmark.png" alt=""><div class="sub"><i></i>Data Analytics and Visualization</div>
+<div class="tag">Turning raw data into useful <b>insights</b> and <b>dashboards</b>.</div></div></div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+let s=11;const R=()=>((s=(s*1664525+1013904223)>>>0)/4294967296);
+// --- sphere mesh (right) ---
+const N=220,pts=[];const ga=Math.PI*(3-Math.sqrt(5));
+for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),t=ga*i;pts.push([Math.cos(t)*r+(R()-.5)*.05,y+(R()-.5)*.05,Math.sin(t)*r+(R()-.5)*.05])}
+const rot=(p,a,b)=>{let [X,Y,Z]=p;let x1=X*Math.cos(a)+Z*Math.sin(a),z1=-X*Math.sin(a)+Z*Math.cos(a);let y1=Y*Math.cos(b)-z1*Math.sin(b),z2=Y*Math.sin(b)+z1*Math.cos(b);return [x1,y1,z2]};
+const P=pts.map(p=>rot(p,.6,.35));const cx=1490,cy=530,RAD=450;
+const proj=p=>[cx+p[0]*RAD,cy+p[1]*RAD,p[2]];
+const E=new Set();
+P.forEach((a,i)=>{const d=P.map((b,j)=>[Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]),j]).sort((m,n)=>m[0]-n[0]).slice(1,6);d.forEach(([dd,j])=>E.add(i<j?i+'-'+j:j+'-'+i))});
+const depthA=z=>.18+.82*((z+1)/2);
+x.lineWidth=1.4;
+[...E].map(e=>e.split('-').map(Number)).sort((a,b)=>(P[a[0]][2]+P[a[1]][2])-(P[b[0]][2]+P[b[1]][2])).forEach(([i,j])=>{const a=proj(P[i]),b=proj(P[j]);const z=(a[2]+b[2])/2;
+ x.strokeStyle=`rgba(63,211,208,${.55*depthA(z)})`;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();});
+P.map((p,i)=>[proj(p),i]).sort((a,b)=>a[0][2]-b[0][2]).forEach(([q,i])=>{const A=depthA(q[2]);const big=i%9===0;const r=(big?6:2.6)*(.6+.6*A);
+ if(big){const g=x.createRadialGradient(q[0],q[1],0,q[0],q[1],r*5);g.addColorStop(0,`rgba(95,227,224,${.5*A})`);g.addColorStop(1,'rgba(95,227,224,0)');x.fillStyle=g;x.beginPath();x.arc(q[0],q[1],r*5,0,7);x.fill();}
+ x.fillStyle=i%17===0?`rgba(111,140,255,${A})`:`rgba(95,227,224,${A})`;x.beginPath();x.arc(q[0],q[1],r,0,7);x.fill();});
+// --- loose web, top-left and bottom-right, faint ---
+function web(n,x0,y0,w,h,col,alpha,D){const q=[];for(let i=0;i<n;i++)q.push([x0+R()*w,y0+R()*h,R()]);
+ x.lineWidth=1;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const d=Math.hypot(q[i][0]-q[j][0],q[i][1]-q[j][1]);if(d<D){x.strokeStyle=`rgba(${col},${alpha*(1-d/D)})`;x.beginPath();x.moveTo(q[i][0],q[i][1]);x.lineTo(q[j][0],q[j][1]);x.stroke()}}
+ q.forEach(p=>{x.fillStyle=`rgba(${col},${alpha*1.6})`;x.beginPath();x.arc(p[0],p[1],1.5+p[2]*3,0,7);x.fill()})}
+web(40,-40,-60,640,250,'63,211,208',.26,170);
+web(30,1150,900,820,220,'111,140,255',.28,160);
+// --- chart, bottom-left, below the tagline ---
+const bx=0,bw=980,base=1080,ctop=820,n=34,cw=bw/n;let line=[];
+for(let i=0;i<n;i++){const v=.35+.4*(Math.sin(i/3.1)*.5+.5)+R()*.25;const h=v*(base-ctop);const g=x.createLinearGradient(0,base-h,0,base);g.addColorStop(0,'rgba(143,163,163,.55)');g.addColorStop(1,'rgba(143,163,163,.02)');x.fillStyle=g;
+ x.beginPath();x.roundRect(bx+i*cw+cw*.2,base-h,cw*.6,h,[4,4,0,0]);x.fill();line.push([bx+i*cw+cw/2,base-(.45+.25*Math.sin(i/2.3+1)+R()*.06)*(base-ctop)])}
+// fade the chart into the ground on its right and top
+const fg=x.createLinearGradient(bw*.55,0,bw,0);fg.addColorStop(0,'rgba(4,6,7,0)');fg.addColorStop(1,'rgba(4,6,7,1)');x.fillStyle=fg;x.fillRect(bw*.55,ctop-40,bw*.45+4,300);
+x.strokeStyle='#3fd3d0';x.lineWidth=3.5;x.shadowColor='#3fd3d0';x.shadowBlur=12;x.beginPath();line.forEach((p,i)=>{if(!i)x.moveTo(p[0],p[1]);else{const q=line[i-1];x.quadraticCurveTo(q[0],q[1],(q[0]+p[0])/2,(q[1]+p[1])/2)}});x.stroke();x.shadowBlur=0;
+x.setLineDash([3,10]);x.lineWidth=2.5;x.strokeStyle='rgba(95,227,224,.8)';x.beginPath();x.moveTo(0,base-40);x.bezierCurveTo(300,base-80,560,base-120,820,ctop-10);x.stroke();x.setLineDash([]);
+line.filter((_,i)=>i%6===2).forEach(p=>{x.fillStyle='#5fe3e0';x.beginPath();x.arc(p[0],p[1],5,0,7);x.fill()});
+// soft vignette
+const v=x.createRadialGradient(960,540,500,960,540,1150);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=v;x.fillRect(0,0,1920,1080);
+</script></body></html>
