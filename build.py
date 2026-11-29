@@ -159,6 +159,7 @@ SCRIPTS = """<script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
 <script defer src="js/intro.js"></script>
+<script defer src="js/intro-fx.js"></script>
 <script defer src="js/mesh.js"></script>
 <script defer src="js/fx.js"></script>
 <script defer src="js/banner.js"></script>
@@ -173,7 +174,7 @@ def page(fname, title, desc, ogdesc, body, close, cur=None, moment=False, css=""
                        intro_head=INTRO_HEAD if intro else "<script>document.documentElement.classList.add('intro-done')</script>",
                        intro_body=INTRO_BODY if intro else "")
     html += nav(cur) + '\n<main id="top">\n' + body + '\n</main>\n\n' + footer(*close) + SCRIPTS
-    for f in ("css/site.css", "js/intro.js", "js/mesh.js", "js/fx.js", "js/banner.js"):
+    for f in ("css/site.css", "js/intro.js", "js/intro-fx.js", "js/mesh.js", "js/fx.js", "js/banner.js"):
         html = html.replace(f'"{f}"', f'"{f}?v={_v(f)}"')
     (ROOT / fname).write_text(html)
 
