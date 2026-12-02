@@ -16,9 +16,9 @@
       <canvas class="bn__cv"></canvas>
       <div class="bn__copy">
         <span class="bn__meta">UGAC · IIT BOMBAY</span>
-        <span class="bn__mark"><img src="img/dav-wordmark.png" alt=""><i class="bn__shine"></i></span>
+        <span class="bn__mark"><img src="img/dav-wordmark.svg" alt=""><i class="bn__shine"></i></span>
         <span class="bn__sub"><i></i>Data Analytics and Visualization</span>
-        <span class="bn__tag">Turning raw data into useful <b>insights</b> and <b>dashboards</b>.</span>
+        <span class="bn__tag">Transforming scattered data into <b>insights</b> that empower <b>every student</b>.</span>
       </div>
       </div>`);
     const stage = host.querySelector('.bn__stage'), cv = host.querySelector('.bn__cv'), x = cv.getContext('2d');
@@ -83,7 +83,7 @@
       x.clearRect(0, 0, 1920, 1080);
       // ground
       const bg = x.createLinearGradient(0, 0, 0, 1080); bg.addColorStop(0, '#06090a'); bg.addColorStop(1, '#030505');
-      x.fillStyle = bg; x.fillRect(0, 0, 1920, 1080);
+      if (!host.hasAttribute('data-blend')) { x.fillStyle = bg; x.fillRect(0, 0, 1920, 1080); }
       const halo = x.createRadialGradient(G.cx, G.cy, 0, G.cx, G.cy, 700 + glow * 120);
       halo.addColorStop(0, `rgba(42,157,155,${.2 + glow * .25})`); halo.addColorStop(1, 'rgba(42,157,155,0)');
       x.fillStyle = halo; x.fillRect(0, 0, 1920, 1080);
@@ -156,7 +156,7 @@
 
       // vignette
       const v = x.createRadialGradient(960, 540, 500, 960, 540, 1150); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)');
-      x.fillStyle = v; x.fillRect(0, 0, 1920, 1080);
+      if (!host.hasAttribute('data-blend')) { x.fillStyle = v; x.fillRect(0, 0, 1920, 1080); }
 
       host.classList.add('is-live');
       if (running) raf = requestAnimationFrame(frame);

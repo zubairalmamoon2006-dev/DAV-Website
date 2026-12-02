@@ -224,7 +224,7 @@ html.fx-cursor .fx-spot:hover::before { opacity: 1; }
 .bn__shine { position: absolute; inset: 0;
   background: linear-gradient(100deg, transparent 35%, rgba(190,255,253,.95) 50%, transparent 65%) no-repeat;
   background-size: 250% 100%; background-position: 140% 0;
-  -webkit-mask: url(../img/dav-wordmark.png) center / 100% 100% no-repeat; mask: url(../img/dav-wordmark.png) center / 100% 100% no-repeat;
+  -webkit-mask: url(../img/dav-wordmark.svg) center / 100% 100% no-repeat; mask: url(../img/dav-wordmark.svg) center / 100% 100% no-repeat;
   animation: bn-shine 5s ease-in-out 1.2s infinite; }
 @keyframes bn-shine { 0% { background-position: 140% 0; } 40%, 100% { background-position: -40% 0; } }
 .bn__sub { margin-top: calc(var(--k) * 34px); display: flex; align-items: center; gap: calc(var(--k) * 22px); font: 500 calc(var(--k) * 38px)/1.2 "Host Grotesk", sans-serif; letter-spacing: .01em; color: #eef4f4; }
@@ -274,3 +274,76 @@ html.fx-cursor .fx-spot:hover::before { opacity: 1; }
 
 main > :is(.hero, .section--hero) { overflow: clip; }
 .intro__fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- header: UGAC logo at the far left, DAV logo and name at the far right (Dec 2026) ---------- */
+.nav__ugac img { height: 34px; width: auto; display: block; }
+.nav__actions { margin-left: auto; }
+.nav__dav { display: inline-flex; align-items: center; gap: 10px; color: var(--p-ink); text-decoration: none; padding-left: var(--s-5); margin-left: var(--s-2); border-left: 1px solid rgb(255 255 255 / .12); height: 36px; }
+.nav__dav img { height: 30px; width: auto; display: block; }
+.nav__dav span { font: 700 19px/1 "Montserrat", var(--font-display); letter-spacing: .01em; white-space: nowrap; }
+@media (max-width: 1023px) {
+  .nav:not(.is-open) .nav__actions > .nav__dav { display: inline-flex; padding-left: var(--s-3); margin-left: 0; }
+  .nav.is-open .nav__actions > .nav__dav { display: none; }
+}
+@media (max-width: 639px) { .nav__ugac img { height: 26px; } .nav__dav span { display: none; } .nav__dav { border-left: 0; padding-left: 0; } .nav__dav img { height: 26px; } }
+
+/* tool links beside each description */
+.tool-links { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); margin: 0; }
+.tool-link, .proj .btn { display: inline-flex; align-items: center; gap: 6px; }
+.ext { width: 11px; height: 11px; flex: none; }
+
+/* the longer statement line on Home fits in two to three lines */
+#statement .mo-la__type { font-size: clamp(44px, 7.6vw, 124px); max-width: 15ch; }
+@media (max-width: 639px) { #statement .mo-la__type { font-size: clamp(38px, 11vw, 64px); } }
+
+/* footer: no empty band between the closing line and the link columns */
+footer.closing { height: auto !important; min-height: 0 !important; }
+footer.closing > .wrap { grid-template-rows: auto auto; row-gap: var(--s-8); }
+
+/* About, "Why DAV exists": the banner melts into the page instead of sitting in a card. Its ground is
+   transparent (banner.js skips the fill for [data-blend]), its edges fade out, and it slides in under the text. */
+#story { overflow-x: clip; }
+#story .grid--top { position: relative; align-items: center; }
+#story .grid--top > .stack-5 { position: relative; z-index: 2; grid-row: 1; grid-column: 1 / span 5; }
+#story .grid--top > .frame--blend {
+  position: relative; z-index: 1; border-radius: 0; overflow: visible; background: none;
+  grid-column: 6 / span 7; grid-row: 1; height: auto; min-height: 0; aspect-ratio: 16 / 9;
+  margin-left: -8%; margin-right: -9%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 86%, transparent 100%), linear-gradient(180deg, transparent 0, #000 18%, #000 78%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 86%, transparent 100%), linear-gradient(180deg, transparent 0, #000 18%, #000 78%, transparent 100%);
+  mask-composite: intersect;
+}
+#story .frame--blend.bn { overflow: hidden; }
+#story .frame--blend > img { mix-blend-mode: lighten; }
+@media (max-width: 1023px) {
+  #story .grid--top > .stack-5 { grid-column: 1 / span 12; }
+  #story .grid--top > .frame--blend { grid-column: 1 / span 12; grid-row: 2; margin: calc(var(--s-6) * -1) -6% 0; }
+}
+#story .grid--top > .stack-5 { align-self: start; }
+@media (min-width: 1024px) { #story .grid--top > .frame--blend { align-self: start; margin-top: -7%; } }
+
+/* "Coming soon" tag for tools still in development */
+.soon { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 3px 9px; border-radius: 99px; background: rgb(63 211 208 / .14); color: #8ff0ed; font: 500 12px/1.3 var(--font-text); letter-spacing: .01em; white-space: nowrap; }
+.soon--lg { margin-left: 0; padding: 8px 14px; font-size: 14px; }
+
+/* ---------- intro: the DAV logo draws itself left of the wordmark, arc first, then the arrow, like a pen ---------- */
+.intro__mark { --il-h: calc(min(78vw, 640px) * .22); --il-w: calc(var(--il-h) * .826); --il-gap: calc(min(78vw, 640px) * .045); translate: calc((var(--il-w) + var(--il-gap)) / 2) 0; }
+.intro__logo { position: absolute; right: calc(100% + var(--il-gap)); top: calc(min(78vw, 640px) / 8 / 2); translate: 0 -50%; height: var(--il-h); width: var(--il-w); overflow: visible; transition: opacity 400ms ease; }
+.intro__logo .il-s { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.intro__logo .il-fill { opacity: 0; }
+html.intro-on .intro__logo .il-s { animation: il-draw var(--d) cubic-bezier(.45, .05, .55, .95) var(--t) forwards; }
+html.intro-on .intro__logo .il-fill { animation: il-fill 250ms ease 1650ms forwards; }
+.il-arc { --t: 150ms; --d: 700ms; }
+.il-up1 { --t: 850ms; --d: 260ms; }
+.il-up2 { --t: 1110ms; --d: 360ms; }
+.il-barb1 { --t: 1470ms; --d: 140ms; }
+.il-barb2 { --t: 1560ms; --d: 120ms; }
+@keyframes il-draw { to { stroke-dashoffset: 0; } }
+@keyframes il-fill { to { opacity: 1; } }
+.intro.is-flying .intro__logo { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .intro__logo .il-s { stroke-dashoffset: 0; } }
+
+/* the logo draw is driven by js/intro.js now (pencil point included); the CSS keyframes above are switched off */
+html.intro-on .intro__logo .il-s, html.intro-on .intro__logo .il-fill { animation: none; }
+.intro__logo .il-tip { fill: #dffcfb; opacity: 0; filter: drop-shadow(0 0 6px #3fd3d0) drop-shadow(0 0 14px rgba(63,211,208,.7)); transition: opacity 120ms; }

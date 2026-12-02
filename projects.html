@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DAV Team projects: grading stats, course recommender, exchange portal and research dashboard</title>
-<meta name="description" content="Four tools from IIT Bombay's DAV Team: the Grading Stats Report 3.0, the Course Recommender, the Semester Exchange Portal and Research@IITB.">
+<meta name="description" content="Tools from IIT Bombay's DAV Team: the Grading Stats Report 3.0, the Course Recommender, the Semester Exchange Portal, Research@IITB and Intern Copilot, with CareerGPT and a Webmail Extension on the way.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DAV Team projects: grading stats, course recommender, exchange portal and research dashboard">
 <meta property="og:description" content="What each DAV tool does and the numbers behind it.">
@@ -17,7 +17,7 @@
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=Montserrat:wght@600..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -39,7 +39,7 @@
 }
 </style>
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
-<link rel="stylesheet" href="css/site.css?v=ec2f7f84">
+<link rel="stylesheet" href="css/site.css?v=1f5e6209">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 
@@ -50,6 +50,8 @@
 .proj .pane .chart { height: 200px; }
 @media (max-width: 1023px) { .proj .panel { --p-h: 340px; } }
 @media (max-width: 639px) { .proj .panel { --p-h: 300px; } .proj .pane .chart { height: 140px; } }
+.reach { margin: 0; padding: 12px 14px; border-left: 2px solid var(--p-accent); background: rgb(63 211 208 / .06); border-radius: 0 10px 10px 0; color: #b4bdbd; font-size: 15px; line-height: 1.5; }
+.reach b { display: block; color: var(--p-accent); font-weight: 500; font-size: 17px; margin-bottom: 2px; }
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); margin: 0; }
 .facts div { border-top: 1px solid rgb(255 255 255 / .1); padding-top: var(--s-3); }
 .facts dt { font-size: 13px; color: var(--muted); } .facts dd { margin: 4px 0 0; font: var(--display-weight) 24px/1.2 var(--font-display); letter-spacing: -0.02em; }
@@ -65,7 +67,7 @@
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="index.html" aria-label="DAV Team, home"><img src="img/dav-wordmark.png" alt="DAV Team" width="131" height="18"></a>
+    <a class="nav__logo nav__ugac" href="https://ugac.gymkhana.iitb.ac.in/" target="_blank" rel="noopener" aria-label="Undergraduate Academic Council, IIT Bombay"><img src="img/ugac-logo-light.svg" alt="UGAC" width="466" height="202"></a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="about.html">About</a></div>
       <div class="nav__item">
@@ -78,18 +80,21 @@
             <div class="menu-col span-3"><p class="t-label">For exchange and research</p>
               <a href="projects.html#semex">Semester Exchange Portal<span>1,980+ course mappings abroad</span></a>
               <a href="projects.html#research">Research@IITB Dashboard<span>Find a guide in plain words</span></a></div>
+            <div class="menu-col span-3"><p class="t-label">For careers and everyday</p>
+              <a href="projects.html#intern">Intern Copilot<span>Off-campus internships that fit you</span></a>
+              <a href="projects.html#careergpt">CareerGPT<span>Coming soon: career prep chatbot</span></a>
+              <a href="projects.html#webmail">Webmail Extension<span>Coming soon: AI for your inbox</span></a></div>
             <div class="menu-col span-3"><p class="t-label">Learn with us</p>
               <a href="resources.html">Guides and booklets<span>ML booklet, visual guides</span></a>
               <a href="about.html#domains">What we work on<span>Seven domains, one team</span></a></div>
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="events.html">Events</a></div>
       <div class="nav__item"><a class="nav__link" href="resources.html">Resources</a></div>
-      <div class="nav__item"><a class="nav__link" href="team.html">Team</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="projects.html">Explore our tools</a>
+      <a class="nav__dav" href="index.html" aria-label="DAV Team, home"><img src="img/dav-logo.svg" alt="" width="199" height="241"><span>DAV Team</span></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -101,8 +106,7 @@
   <section class="hero hero--statement" data-enter data-mesh="1" aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text hero__in">
       <div>
-        <a class="pill" href="#grading"><span>New</span><span class="muted">Grading Stats Report 3.0</span></a>
-        <h1 id="hero-h">Four tools built on IIT Bombay&rsquo;s own data</h1>
+        <h1 id="hero-h">Tools built on IIT Bombay&rsquo;s own data</h1>
         <p class="hero__lead">Reports, dashboards and AI search for the decisions students make every semester: which course, which elective, which exchange, which guide.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#grading">See the grading report</a><a class="btn btn--secondary" href="#research">Search for a guide</a></div>
       </div>
@@ -120,8 +124,10 @@
       <div class="grid grid--top">
         <div class="span-5 stack-5">
           <p class="t-lead">A complete four-year picture of grading across 1,000+ courses, so you can pick electives and minors before registration opens.</p>
-          <p>See how grades vary within your department, Autumn against Spring, and how consistent each course is. It tracks how grading shifts from second year to third, and the CPI Booster Score ranks the top 30 electives by recent trends, popularity and consistency.</p>
+          <p>See how grades vary within your department, Autumn against Spring, and how consistent each department is. It tracks how grading shifts from second year to third, and the CPI Booster Score ranks the top 30 electives by recent trends, popularity and consistency.</p>
+          <p class="reach"><b>10,000+ views, 3,000+ unique users.</b> The launch post for the report was viewed over 10,000 times, with more than 3,000 unique users engaging with it.</p>
           <dl class="facts"><div><dt>Courses</dt><dd>1,000+</dd></div><div><dt>Years</dt><dd>4</dd></div><div><dt>Ranked electives</dt><dd>Top 30</dd></div></dl>
+          <p><a class="btn btn--primary" href="https://drive.google.com/file/d/1nGdo7dVN6QIMW2pw2GArBsmjbIpRNSlo/view" target="_blank" rel="noopener">Open the Grading Stats Report 3.0<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
         </div>
         <div class="span-7 start-6"><div class="panel" data-mesh=".6" data-mesh-bias="edges"><div class="viz" role="img" aria-label="Grading Stats Report 3.0."><div class="pane"><h5><span>Grade spread, CS electives, 4 years</span><b>CBS top 30</b></h5><div class="chart"><svg viewBox="0 0 520 260" preserveAspectRatio="none" aria-hidden="true">
   <defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa3a3" stop-opacity=".85"/><stop offset="1" stop-color="#8fa3a3" stop-opacity=".08"/></linearGradient></defs>
@@ -138,9 +144,11 @@
       <div class="section-head"><h2 id="recommender-h">Course Recommender. <span class="muted">Electives that fit your interests and your timetable.</span></h2></div>
       <div class="grid grid--top">
         <div class="span-5 stack-5">
-          <p class="t-lead">Personal picks from 600+ courses for 5,000+ students, based on what interests you.</p>
+          <p class="t-lead">Personal picks from 600+ courses, based on what interests you.</p>
           <p>Before it suggests anything, the eligibility engine checks prerequisites, slot clashes and degree requirements. It learns from how students with similar interests chose over the years, and a semantic cache answers at once.</p>
-          <dl class="facts"><div><dt>Courses</dt><dd>600+</dd></div><div><dt>Students</dt><dd>5,000+</dd></div><div><dt>Checks</dt><dd>3 rules</dd></div></dl>
+          <p class="reach"><b>Used by 1,500+ students.</b> Over 1,500 unique students have used the Course Recommender, asking about 7,000 unique queries.</p>
+          <dl class="facts"><div><dt>Courses</dt><dd>600+</dd></div><div><dt>Students</dt><dd>1,500+</dd></div><div><dt>Queries</dt><dd>7,000</dd></div></dl>
+          <p><a class="btn btn--primary" href="https://course-recommender-dav-ten.vercel.app/" target="_blank" rel="noopener">Open the Course Recommender 3.0<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
         </div>
         <div class="span-7 start-6"><div class="panel" data-mesh=".6" data-mesh-bias="edges"><div class="viz" role="img" aria-label="Course Recommender."><div class="pane"><h5><span>Checking DS 203 for you</span><b>Eligible</b></h5>
   <div class="row"><span class="ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Prerequisites met<b>2 of 2</b></div>
@@ -153,12 +161,14 @@
 
   <section class="section proj" id="semex" aria-labelledby="semex-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="semex-h">Semester Exchange Portal. <span class="muted">Know what transfers before you apply.</span></h2></div>
+      <div class="section-head"><h2 id="semex-h">Semester Exchange Portal. <span class="muted">Know which courses count for credit before you apply.</span></h2></div>
       <div class="grid grid--top">
         <div class="span-5 stack-5">
           <p class="t-lead">One place to plan a semester abroad: 1,980+ course equivalency mappings across 41 universities in 22 countries.</p>
           <p>Cascading filters narrow the list by country and university, and course-code autocomplete finds a specific course without guesswork.</p>
+          <p class="reach"><b>Recommended by the Dean (International Relations).</b> The Dean&rsquo;s office officially recommended the portal to students applying for semester exchange and shared the link by official email.</p>
           <dl class="facts"><div><dt>Mappings</dt><dd>1,980+</dd></div><div><dt>Universities</dt><dd>41</dd></div><div><dt>Countries</dt><dd>22</dd></div></dl>
+          <p><a class="btn btn--primary" href="https://ugac.gymkhana.iitb.ac.in/dav-semex-course/" target="_blank" rel="noopener">Open the Semester Exchange Portal<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
         </div>
         <div class="span-7 start-6"><div class="panel" data-mesh=".6" data-mesh-bias="edges"><div class="viz" role="img" aria-label="Semester Exchange Portal."><div class="pane"><h5><span>Course equivalents</span><b>41 universities</b></h5>
   <div class="crumbs"><span class="on">Country</span><span class="on">University</span><span>Course code</span></div>
@@ -174,9 +184,11 @@
       <div class="section-head"><h2 id="research-h">Research@IITB Dashboard. <span class="muted">The institute&rsquo;s research in one place.</span></h2></div>
       <div class="grid grid--top">
         <div class="span-5 stack-5">
-          <p class="t-lead">31 live sections on citations, h-index, QS and NIRF rankings, funding and Lorenz curves.</p>
+          <p class="t-lead">One dashboard of IIT Bombay&rsquo;s research, with 31 live views covering citations, h-index, QS and NIRF rankings, research funding and how citations are spread across faculty (Lorenz curves).</p>
           <p>Describe your interests in plain language and the professor search matches you with the most relevant of 640 faculty profiles. It blends keyword precision with meaning-based search, so different wording never hides the right guide.</p>
-          <dl class="facts"><div><dt>Sections</dt><dd>31</dd></div><div><dt>Faculty</dt><dd>640</dd></div><div><dt>Search</dt><dd>Hybrid</dd></div></dl>
+          <p class="reach"><b>5,000+ views, 2,000+ unique users.</b> The launch post for the portal was viewed over 5,000 times, with more than 2,000 unique users engaging with it.</p>
+          <dl class="facts"><div><dt>Dashboard views</dt><dd>31</dd></div><div><dt>Faculty</dt><dd>640</dd></div><div><dt>Search</dt><dd>Hybrid</dd></div></dl>
+          <p><a class="btn btn--primary" href="https://ugac.gymkhana.iitb.ac.in/Research-IITB/" target="_blank" rel="noopener">Open the Research Impact Portal<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
         </div>
         <div class="span-7 start-6"><div class="panel" data-mesh=".6" data-mesh-bias="edges"><div class="viz" role="img" aria-label="Research@IITB Dashboard."><div class="pane"><div class="field-s">graph learning for traffic data</div>
   <h5><span>Citation share across 640 faculty</span><b>Lorenz curve</b></h5><div class="chart"><svg viewBox="-2 -2 304 204" aria-hidden="true">
@@ -185,6 +197,63 @@
   <path d="M0.0,200.0 L7.5,200.0 L15.0,199.9 L22.5,199.8 L30.0,199.6 L37.5,199.3 L45.0,198.8 L52.5,198.2 L60.0,197.4 L67.5,196.4 L75.0,195.3 L82.5,193.9 L90.0,192.3 L97.5,190.4 L105.0,188.3 L112.5,185.8 L120.0,183.2 L127.5,180.2 L135.0,176.8 L142.5,173.2 L150.0,169.2 L157.5,164.9 L165.0,160.2 L172.5,155.1 L180.0,149.6 L187.5,143.8 L195.0,137.5 L202.5,130.8 L210.0,123.7 L217.5,116.1 L225.0,108.0 L232.5,99.5 L240.0,90.5 L247.5,81.0 L255.0,71.0 L262.5,60.5 L270.0,49.5 L277.5,38.0 L285.0,25.9 L292.5,13.2 L300.0,0.0" stroke="#3fd3d0" stroke-width="2.5" fill="none"/>
   <path d="M0,0 V200 H300" stroke="#2b3536" stroke-width="1.2" fill="none"/>
 </svg></div></div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section proj" id="intern" aria-labelledby="intern-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="intern-h">Intern Copilot. <span class="muted">Internships beyond campus placements.</span></h2></div>
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <p class="t-lead">Off-campus internship recommendations from a database of 3,000+ companies and 300+ universities, based on your preferred domains, resume, skills and interests.</p>
+          <p>It suggests relevant companies with the roles you can apply for, and shows past students with profiles similar to yours. Use it to explore different industries early, find employers worth a closer look, and get a structured starting point for planning off-campus applications.</p>
+          <dl class="facts"><div><dt>Companies</dt><dd>3,000+</dd></div><div><dt>Universities</dt><dd>300+</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl>
+          <p><a class="btn btn--primary" href="https://intern-copilot.vercel.app/" target="_blank" rel="noopener">Open Intern Copilot<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        </div>
+        <div class="span-7 start-6"><div class="panel" data-mesh=".6" data-mesh-bias="edges"><div class="viz" role="img" aria-label="Intern Copilot."><div class="pane"><h5><span>Matches for ML and finance</span><b>3,000+ companies</b></h5>
+  <div class="row"><span class="ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Quant research intern<b>Strong fit</b></div>
+  <div class="row"><span class="ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ML engineering intern<b>Strong fit</b></div>
+  <div class="row"><span class="ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Research intern, university lab<b>Good fit</b></div>
+  <div class="row"><span class="ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Past students with a profile like yours<b>12</b></div></div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section proj ground-surface" id="careergpt" aria-labelledby="careergpt-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="careergpt-h">CareerGPT. <span class="muted">Career guidance in one chat.</span></h2></div>
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <p class="t-lead">An AI chatbot that helps you prepare for internships and placements by answering your career questions.</p>
+          <p>Ask about the companies that visit campus, the roles they offer, the skills they need and how to prepare, tailored to your interests and goals. It brings opportunities and preparation resources together in one place, so you spend less time gathering information from many sources and more time on the areas you need to work on.</p>
+          <dl class="facts"><div><dt>Format</dt><dd>AI chatbot</dd></div><div><dt>For</dt><dd>Internships, placements</dd></div><div><dt>Status</dt><dd>In development</dd></div></dl>
+          <p><span class="soon soon--lg">In development, coming soon</span></p>
+        </div>
+        <div class="span-7 start-6"><div class="panel" data-mesh=".6" data-mesh-bias="edges"><div class="viz" role="img" aria-label="CareerGPT."><div class="pane"><div class="field-s">What do data analyst roles expect?</div>
+  <h5><span>CareerGPT</span><b>Coming soon</b></h5>
+  <div class="row"><span class="ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Companies visiting campus<b>Roles</b></div>
+  <div class="row"><span class="ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Skills each role asks for<b>Skills</b></div>
+  <div class="row"><span class="ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>How to prepare, for your goals<b>Plan</b></div></div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section proj" id="webmail" aria-labelledby="webmail-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="webmail-h">Webmail Extension. <span class="muted">AI help inside your IIT Bombay inbox.</span></h2></div>
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <p class="t-lead">An AI-powered extension that makes IIT Bombay webmail easier and faster to manage.</p>
+          <p>Chat with your inbox for the last 15 days, get a daily email summary, add events straight to Google Calendar, summarise long emails, and draft a complete reply from a short instruction. It works inside the webmail you already use, so there is no switching between tools.</p>
+          <dl class="facts"><div><dt>Inbox chat</dt><dd>15 days</dd></div><div><dt>Calendar</dt><dd>Google</dd></div><div><dt>Status</dt><dd>In development</dd></div></dl>
+          <p><span class="soon soon--lg">In development, coming soon</span></p>
+        </div>
+        <div class="span-7 start-6"><div class="panel" data-mesh=".6" data-mesh-bias="edges"><div class="viz" role="img" aria-label="Webmail Extension."><div class="pane"><h5><span>Your inbox today</span><b>Coming soon</b></h5>
+  <div class="row"><span class="ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Daily summary of new mail<b>Ready</b></div>
+  <div class="row"><span class="ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Seminar added to Google Calendar<b>Fri, 5 pm</b></div>
+  <div class="row"><span class="ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Reply drafted from your note<b>Review</b></div>
+  <div class="row"><span class="ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Ask about the last 15 days<b>Chat</b></div></div></div></div></div>
       </div>
     </div>
   </section>
@@ -205,8 +274,8 @@
         <div class="span-4 stack-4">
           <p class="footer__lede">The Data Analytics and Visualization Team of the Undergraduate Academic Council, IIT Bombay.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Team</h3><ul><li><a href="about.html">About</a></li><li><a href="team.html">People</a></li><li><a href="events.html">Events</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Projects</h3><ul><li><a href="projects.html#grading">Grading stats</a></li><li><a href="projects.html#recommender">Recommender</a></li><li><a href="projects.html#semex">Exchange portal</a></li><li><a href="projects.html#research">Research</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Team</h3><ul><li><a href="about.html">About</a></li><li><a href="about.html#team">People</a></li><li><a href="about.html#reach">Contact</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Projects</h3><ul><li><a href="projects.html#grading">Grading stats</a></li><li><a href="projects.html#recommender">Recommender</a></li><li><a href="projects.html#semex">Exchange portal</a></li><li><a href="projects.html#research">Research</a></li><li><a href="projects.html#intern">Intern Copilot</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Learn</h3><ul><li><a href="resources.html">Guides</a></li><li><a href="https://linktr.ee/dav_team">Linktree</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:heads.davteam@gmail.com">Email us</a></li><li><a href="https://www.instagram.com/dav_team.iitb">Instagram</a></li><li><a href="https://www.linkedin.com/company/dav-team-iit-bombay/">LinkedIn</a></li></ul></div>
       </div>
@@ -221,10 +290,10 @@
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
-<script defer src="js/intro.js?v=5b55915d"></script>
+<script defer src="js/intro.js?v=f5dcfc9d"></script>
 <script defer src="js/intro-fx.js?v=e09e7e39"></script>
 <script defer src="js/mesh.js?v=f2633365"></script>
 <script defer src="js/fx.js?v=cc31d0a0"></script>
-<script defer src="js/banner.js?v=430d64e9"></script>
+<script defer src="js/banner.js?v=d01e2ffb"></script>
 </body>
 </html>
