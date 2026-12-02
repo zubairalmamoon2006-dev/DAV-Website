@@ -314,7 +314,7 @@ home = f"""  <section class="hero hero--centred" aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
         <h1 id="hero-h" class="hero-mark"><img src="img/dav-wordmark.svg" alt="DAV Team" width="5605" height="700"><span class="hero-mark__sub">Data Analytics and Visualization Team</span></h1>
-        <p class="hero__lead">Which elective, which exchange course, which research guide? We answer the questions students ask every semester with clear reports, dashboards and AI tools built on IIT Bombay&rsquo;s own data.</p>
+        <p class="hero__lead">Which elective, which exchange course, which research guide, and now, <a class="tease" href="projects.html#intern">which internship</a>? We answer the questions students ask every semester with clear reports, dashboards and AI tools built on IIT Bombay&rsquo;s own data.</p>
         <div class="btn-row"><a class="btn btn--primary" href="projects.html">{PRIMARY}</a><a class="btn btn--secondary" href="about.html#team">Meet the team</a></div>
       </div>
       <div class="hero__window" data-mesh="1.1" data-mesh-bias="edges" role="img" aria-label="The Course Recommender checking a student's interests against prerequisites and slots, then suggesting electives">

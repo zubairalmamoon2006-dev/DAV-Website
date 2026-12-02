@@ -347,3 +347,7 @@ html.intro-on .intro__logo .il-fill { animation: il-fill 250ms ease 1650ms forwa
 /* the logo draw is driven by js/intro.js now (pencil point included); the CSS keyframes above are switched off */
 html.intro-on .intro__logo .il-s, html.intro-on .intro__logo .il-fill { animation: none; }
 .intro__logo .il-tip { fill: #dffcfb; opacity: 0; filter: drop-shadow(0 0 6px #3fd3d0) drop-shadow(0 0 14px rgba(63,211,208,.7)); transition: opacity 120ms; }
+
+/* hero: the Intern Copilot tease */
+.hero__lead a.tease { color: var(--p-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.hero__lead a.tease:hover { text-decoration-thickness: 2px; }
