@@ -564,7 +564,6 @@ projects = f"""  <section class="hero hero--statement" data-enter data-mesh="1" 
       <div>
         <h1 id="hero-h">Tools built on IIT Bombay&rsquo;s own data</h1>
         <p class="hero__lead">Reports, dashboards and AI search for the decisions students make every semester: which course, which elective, which exchange, which guide.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#grading">See the grading report</a><a class="btn btn--secondary" href="#research">Search for a guide</a></div>
       </div>
       <dl class="hero__facts">
         <div><dt>Courses graded</dt><dd>1,000+</dd></div>
