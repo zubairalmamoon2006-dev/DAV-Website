@@ -408,7 +408,7 @@ TEAM_ANALYSTS = [("Aryan Chauhan", "https://www.linkedin.com/in/aryan-chauhan-57
                  ("Harsh Prajapat", "https://www.linkedin.com/in/harsh-prajapat-a39341386/"),
                  ("Ummehani Chakkiwala", "https://www.linkedin.com/in/ummehani-chakkiwala-502b1136b/"),
                  ("Vishakha Arekar", "https://www.linkedin.com/in/vishakha-arekar-8b5a53372/"),
-                 ("Zubair Al-Mamoon", "https://www.linkedin.com/in/zubair-al-mamoon-493353367/")]
+                 ("Zubair Al Mamoon", "https://www.linkedin.com/in/zubair-al-mamoon-493353367/")]
 ICON_IN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>'
 ICON_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>'
 
@@ -645,7 +645,6 @@ resources = f"""  <section class="hero hero--statement" data-enter data-mesh="1"
         <div><dt>Booklets</dt><dd>1</dd></div>
         <div><dt>Visual guides</dt><dd>10</dd></div>
         <div><dt>Topics</dt><dd>ML, AI, statistics</dd></div>
-        <div><dt>Cost</dt><dd>Free</dd></div>
       </dl>
     </div></div>
   </section>

@@ -351,3 +351,6 @@ html.intro-on .intro__logo .il-s, html.intro-on .intro__logo .il-fill { animatio
 /* hero: the Intern Copilot tease */
 .hero__lead a.tease { color: var(--p-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .hero__lead a.tease:hover { text-decoration-thickness: 2px; }
+
+/* hero facts with three items fill the row in thirds */
+@media (min-width: 640px) { .hero__facts:has(> div:nth-child(3):last-child) > div { grid-column: auto / span 4; } }
