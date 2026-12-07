@@ -1,7 +1,10 @@
-// DAV network mesh: the cyan and teal node web from the team's own banner, drawn on a canvas.
+// DAV network mesh: the node web from the team's own banner, drawn on a canvas in the theme's ink (--mesh-rgb).
 // One canvas per [data-mesh] element. Drifts slowly; holds still under reduced motion and when off screen.
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const COLS = ['#3fd3d0', '#5fe3e0', '#2a9d9b', '#6f8cff'];
+// the ink comes from the page's theme, read again whenever the theme changes
+let INK = '28 25 23';
+function readInk() { INK = getComputedStyle(document.documentElement).getPropertyValue('--mesh-rgb').trim() || INK; }
+readInk();
 
 function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 
@@ -40,7 +43,7 @@ function mount(host) {
       nodes.push({
         x: x * W, y: rand() * H, bx: 0, by: 0,
         r: rand() < .12 ? 3.2 + rand() * 2.4 : 1.2 + rand() * 1.6,
-        c: COLS[rand() < .15 ? 3 : Math.floor(rand() * 3)],
+        a: .55 + rand() * .45,
         p: rand() * Math.PI * 2, s: .25 + rand() * .5,
       });
     }
@@ -76,7 +79,7 @@ function mount(host) {
     ctx.lineWidth = 1;
     if (near && !reduce) for (const nd of nodes) {
       const dd = Math.hypot(nd.x - px, nd.y - py);
-      if (dd < 200 && nd.L > 0) { ctx.strokeStyle = `rgba(95, 227, 224, ${(1 - dd / 200) * .7 * nd.L})`; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(nd.x, nd.y); ctx.stroke(); }
+      if (dd < 200 && nd.L > 0) { ctx.strokeStyle = `rgb(${INK} / ${(1 - dd / 200) * .5 * nd.L})`; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(nd.x, nd.y); ctx.stroke(); }
     }
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i];
@@ -85,14 +88,14 @@ function mount(host) {
         const dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
         if (d < D) {
           const L = Math.min(a.L, b.L); if (L <= 0) continue;
-          ctx.strokeStyle = `rgba(63, 211, 208, ${(1 - d / D) * .42 * L})`;
+          ctx.strokeStyle = `rgb(${INK} / ${(1 - d / D) * .3 * L})`;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       }
     }
     for (const nd of nodes) {
       if (nd.L <= 0) continue;
-      ctx.fillStyle = nd.c;
+      ctx.fillStyle = `rgb(${INK} / ${nd.a})`;
       // the moment a big node switches on, a ring flashes out from it
       if (nd.L < 1 && nd.r > 3) { ctx.globalAlpha = (1 - nd.L) * .5; ctx.beginPath(); ctx.arc(nd.x, nd.y, nd.r * (2 + nd.L * 6), 0, Math.PI * 2); ctx.fill(); }
       ctx.globalAlpha = (nd.r > 3 ? .9 : .75) * nd.L;
@@ -105,6 +108,7 @@ function mount(host) {
   function kick() { cancelAnimationFrame(raf); if (running) raf = requestAnimationFrame(draw); else draw(performance.now()); }
 
   build(); draw(performance.now());
+  addEventListener('dav:theme', () => { readInk(); draw(performance.now()); });
   new ResizeObserver(() => { build(); draw(performance.now()); }).observe(host);
   new IntersectionObserver(([e]) => {
     running = e.isIntersecting && !document.hidden;

@@ -45,7 +45,8 @@
   const groups = [
     '.section-head p', '.grid > .card', '.people > .who', '.rows > li', '.domain-list > li', '.facts > div',
     '.proj .grid > div', '#how .grid > div', '#story .grid > div', '#domains .grid > *', '#reach .grid > div',
-    '.mates > .mate', '.who-we > *', '.mates__label', '.empty', '.closing__links .grid > div', '.closing__cta .btn', '.closing__cta .t-lead', '.footer__legal',
+    '.mates > .mate', '.who-we > *',
+    '.ed-years > .ed-year', '.ed-stats > div', '.ed-about__text > p', '.ed-head', '.guides > li', '.mates__label', '.empty', '.closing__links .grid > div', '.closing__cta .btn', '.closing__cta .t-lead', '.footer__legal',
   ];
   document.querySelectorAll(groups.join(',')).forEach(el => {
     if (el.closest('.hero') || el.closest('[data-moment]')) return;

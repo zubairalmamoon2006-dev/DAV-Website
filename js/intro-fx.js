@@ -1,4 +1,4 @@
-// DAV intro scenery: small data visuals scattered round the wordmark while it types in. Two trend lines draw
+// DAV intro scenery (monochrome, in the theme's ink): small data visuals scattered round the wordmark while it types in. Two trend lines draw
 // themselves, two neural networks fire pulses along their edges, two point clouds settle into clusters, and a
 // bar chart grows. They sit in the screen's corners and edges, well clear of the wordmark, and leave with the curtain.
 (function () {
@@ -8,7 +8,11 @@
   if (!bg || !mark) return;
   const cv = document.createElement('canvas'); cv.className = 'intro__fx'; bg.append(cv);
   const x = cv.getContext('2d');
-  const TEAL = '63,211,208', BLUE = '111,140,255', GREY = '143,163,163';
+  // monochrome, from the theme: the page's ink for the lead marks, softer shades of it for the rest
+  const cs = getComputedStyle(d), rgb = v => (cs.getPropertyValue(v).trim() || '28 25 23').split(/[\s,]+/).join(',');
+  const INK = rgb('--mesh-rgb');
+  const TEAL = INK, BLUE = INK, GREY = INK;
+  const HI = `rgb(${INK})`, BG = cs.getPropertyValue('--p-bg').trim() || '#fafaf9';
   let s = 7; const R = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
   let W, H, dpr, items = [];
   const t0 = performance.now();
@@ -48,7 +52,7 @@
       it.edges = []; for (let l = 0; l < layers.length - 1; l++) it.nodes[l].forEach((a, i) => it.nodes[l + 1].forEach((c, j) => it.edges.push([l, i, j])));
       it.pulses = Array.from({ length: 7 }, () => ({ e: Math.floor(R() * it.edges.length), p: R() }));
     } else if (kind === 'cluster' || kind === 'cluster2') {
-      const centres = kind === 'cluster' ? [[.25, .35, TEAL], [.7, .3, BLUE], [.5, .75, GREY]] : [[.3, .3, TEAL], [.7, .7, BLUE]];
+      const centres = kind === 'cluster' ? [[.25, .35, INK], [.7, .3, INK], [.5, .75, INK]] : [[.3, .3, INK], [.7, .7, INK]];
       it.centres = centres; it.dots = [];
       centres.forEach(([cx, cy, col]) => { for (let i = 0; i < 16; i++) { const a = R() * 6.28, r = Math.sqrt(R()) * .16; it.dots.push({ sx: R(), sy: R(), tx: cx + Math.cos(a) * r, ty: cy + Math.sin(a) * r * 1.2, col }); } });
     } else if (kind === 'bars') {
@@ -78,17 +82,17 @@
         if (it.kind === 'area') {
           path(it.pts); x.lineTo(X(upto / (n - 1)), b.h); x.lineTo(0, b.h); x.closePath();
           const g = x.createLinearGradient(0, 0, 0, b.h); g.addColorStop(0, `rgba(${TEAL},.28)`); g.addColorStop(1, `rgba(${TEAL},0)`); x.fillStyle = g; x.fill();
-          path(it.pts2); x.strokeStyle = `rgba(${BLUE},.7)`; x.lineWidth = 1.5; x.stroke();
+          path(it.pts2); x.strokeStyle = `rgba(${BLUE},.35)`; x.lineWidth = 1.5; x.stroke();
         }
-        path(it.pts); x.strokeStyle = `rgb(${TEAL})`; x.lineWidth = 2; x.shadowColor = `rgb(${TEAL})`; x.shadowBlur = 8; x.stroke(); x.shadowBlur = 0;
+        path(it.pts); x.strokeStyle = `rgb(${TEAL})`; x.lineWidth = 2; x.shadowBlur = 0; x.stroke(); x.shadowBlur = 0;
         const hx = X(upto / (n - 1)), hy = Y(it.pts[last] + ((it.pts[last + 1] ?? it.pts[last]) - it.pts[last]) * (upto - last));
-        x.fillStyle = '#dffcfb'; x.beginPath(); x.arc(hx, hy, 3.5, 0, 7); x.fill();
+        x.fillStyle = HI; x.beginPath(); x.arc(hx, hy, 3.5, 0, 7); x.fill();
         for (let i = 4; i <= last; i += 6) { x.fillStyle = `rgb(${TEAL})`; x.beginPath(); x.arc(X(i / (n - 1)), Y(it.pts[i]), 2.5, 0, 7); x.fill(); }
       } else if (it.kind === 'bars') {
         const n = it.vals.length, cw = b.w / n;
-        it.vals.forEach((v, i) => { const kk = ease((T - 150 - it.delay - i * 70) / 700), h = v * b.h * kk; x.fillStyle = i === n - 1 ? `rgba(${TEAL},.9)` : `rgba(${GREY},.45)`; x.fillRect(i * cw + cw * .22, b.h - h, cw * .56, h); });
+        it.vals.forEach((v, i) => { const kk = ease((T - 150 - it.delay - i * 70) / 700), h = v * b.h * kk; x.fillStyle = i === n - 1 ? `rgba(${TEAL},.9)` : `rgba(${GREY},.22)`; x.fillRect(i * cw + cw * .22, b.h - h, cw * .56, h); });
       } else if (it.kind === 'scatter') {
-        it.dots.forEach((p, i) => { if (i / it.dots.length > k) return; x.fillStyle = `rgba(${i % 3 ? TEAL : BLUE},.85)`; x.beginPath(); x.arc(X(p.u), Y(p.v), 2.6, 0, 7); x.fill(); });
+        it.dots.forEach((p, i) => { if (i / it.dots.length > k) return; x.fillStyle = `rgba(${INK},${i % 3 ? .85 : .4})`; x.beginPath(); x.arc(X(p.u), Y(p.v), 2.6, 0, 7); x.fill(); });
         x.strokeStyle = `rgba(${TEAL},.8)`; x.lineWidth = 1.5; x.setLineDash([5, 5]); x.beginPath(); x.moveTo(0, Y(.15)); x.lineTo(X(k), Y(.15 + .7 * k)); x.stroke(); x.setLineDash([]);
       } else if (it.kind === 'net' || it.kind === 'net2') {
         const P = (l, i) => [X(it.nodes[l][i].x), it.nodes[l][i].y * b.h];
@@ -98,9 +102,9 @@
           p.p += .022; if (p.p > 1) { p.p = 0; p.e = Math.floor(R() * it.edges.length); }
           const [l, i, j] = it.edges[p.e], a = P(l, i), c = P(l + 1, j), px = a[0] + (c[0] - a[0]) * p.p, py = a[1] + (c[1] - a[1]) * p.p;
           x.strokeStyle = `rgba(${TEAL},.65)`; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(c[0], c[1]); x.stroke();
-          x.fillStyle = '#dffcfb'; x.beginPath(); x.arc(px, py, 2.4, 0, 7); x.fill();
+          x.fillStyle = HI; x.beginPath(); x.arc(px, py, 2.4, 0, 7); x.fill();
         });
-        it.nodes.forEach((layer, l) => layer.forEach((nd, i) => { const [px, py] = P(l, i), on = ((T / 180 + l * 2 + i) % 7) < 1.2; x.fillStyle = '#070a0b'; x.strokeStyle = on ? `rgb(${TEAL})` : `rgba(${TEAL},.6)`; x.lineWidth = 1.5; x.beginPath(); x.arc(px, py, on ? 5 : 4, 0, 7); x.fill(); x.stroke(); if (on) { x.fillStyle = `rgba(${TEAL},.9)`; x.beginPath(); x.arc(px, py, 2, 0, 7); x.fill(); } }));
+        it.nodes.forEach((layer, l) => layer.forEach((nd, i) => { const [px, py] = P(l, i), on = ((T / 180 + l * 2 + i) % 7) < 1.2; x.fillStyle = BG; x.strokeStyle = on ? `rgb(${TEAL})` : `rgba(${TEAL},.6)`; x.lineWidth = 1.5; x.beginPath(); x.arc(px, py, on ? 5 : 4, 0, 7); x.fill(); x.stroke(); if (on) { x.fillStyle = `rgba(${TEAL},.9)`; x.beginPath(); x.arc(px, py, 2, 0, 7); x.fill(); } }));
       } else if (it.kind === 'cluster' || it.kind === 'cluster2') {
         it.dots.forEach(p => { const px = X(p.sx + (p.tx - p.sx) * k), py = (p.sy + (p.ty - p.sy) * k) * b.h; x.fillStyle = `rgba(${p.col},.85)`; x.beginPath(); x.arc(px, py, 2.4, 0, 7); x.fill(); });
         if (k > .75) it.centres.forEach(([cx, cy, col]) => { x.strokeStyle = `rgba(${col},${(k - .75) * 2})`; x.lineWidth = 1; x.setLineDash([3, 4]); x.beginPath(); x.ellipse(X(cx), cy * b.h, b.w * .2, b.h * .24, 0, 0, 7); x.stroke(); x.setLineDash([]); x.fillStyle = `rgb(${col})`; x.beginPath(); x.moveTo(X(cx), cy * b.h - 4); x.lineTo(X(cx) + 4, cy * b.h); x.lineTo(X(cx), cy * b.h + 4); x.lineTo(X(cx) - 4, cy * b.h); x.fill(); });
