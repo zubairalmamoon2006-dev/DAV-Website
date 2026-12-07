@@ -20,8 +20,9 @@
   if (!intro || !img) { done(); intro && intro.remove(); return; }
 
   // each letter gets its own span, so it can fade, rise and come into focus on its own
-  const chars = [];
-  if (img.firstChild && img.firstChild.nodeType === 3) {
+  // the page ships the letters already split and hidden (so nothing flashes before this script runs)
+  const chars = [...img.querySelectorAll('.il-ch')];
+  if (!chars.length && img.firstChild && img.firstChild.nodeType === 3) {
     const txt = img.textContent; img.textContent = '';
     for (const ch of txt) {
       if (ch === ' ') { img.append(' '); continue; }
