@@ -1,5 +1,5 @@
 // DAV intro (home page, once per browser session): the wordmark types itself in letter by letter over a
-// filling ink line, then flies into its place in the hero while the black curtain lifts. Click or any key skips.
+// filling ink line (each letter fades, rises and sharpens in), then flies into its place in the hero while the black curtain lifts. Click or any key skips.
 // The head script decides whether it runs (html.intro-on) and adds html.intro-done when it should not.
 (function () {
   const d = document.documentElement;
@@ -19,29 +19,35 @@
   const target = document.querySelector('.hero-mark img') || document.querySelector('.nav__dav span');
   if (!intro || !img) { done(); intro && intro.remove(); return; }
 
-  // right edges of each letter, as a share of the wordmark's width: D, A, V, T, E, A, M
-  // measured from the set text, so they follow the font: one stop per visible letter
-  const measure = () => {
-    const tn = img && img.firstChild, box = img && img.getBoundingClientRect(), out = [];
-    if (!tn || !box || !box.width) return [12.5, 25, 37.5, 50, 62.5, 75, 87.5, 100];
-    const r = document.createRange();
-    for (let i = 0; i < tn.length; i++) {
-      if (tn.data[i] === ' ') continue;
-      r.setStart(tn, i); r.setEnd(tn, i + 1);
-      out.push(Math.min(100, (r.getBoundingClientRect().right - box.left) / box.width * 100 + .5));
+  // each letter gets its own span, so it can fade, rise and come into focus on its own
+  const chars = [];
+  if (img.firstChild && img.firstChild.nodeType === 3) {
+    const txt = img.textContent; img.textContent = '';
+    for (const ch of txt) {
+      if (ch === ' ') { img.append(' '); continue; }
+      const s = document.createElement('span'); s.className = 'il-ch'; s.textContent = ch; img.append(s); chars.push(s);
     }
-    out[out.length - 1] = 100;
-    return out;
+  }
+  // where each letter starts, as a share of the word's width; measured again once the web font is in
+  const measure = () => {
+    const box = img.getBoundingClientRect();
+    if (!box.width) return chars.map((_, i) => i / chars.length);
+    return chars.map(c => Math.max(0, (c.getBoundingClientRect().left - box.left) / box.width));
   };
-  // measured again once the web font is in, so the stops match the letters on screen
-  let STOPS = measure();
-  if (document.fonts) document.fonts.ready.then(() => { const m = measure(); if (m.length === STOPS.length) STOPS = m; });
+  let STARTS = measure();
+  if (document.fonts) document.fonts.ready.then(() => { STARTS = measure(); });
   // the logo's strokes (ms each); the letters type in over the same span, so word and logo finish together
   const LOGO = [['arc', 1300], ['up1', 330], ['up2', 480], ['barb1', 190], ['barb2', 160]];
   const LOGO_START = 300, LOGO_END = LOGO_START + LOGO.reduce((n, s) => n + s[1], 0);
-  const STEP = (LOGO_END - LOGO_START) / STOPS.length;
+  const SPAN = LOGO_END - LOGO_START;   // the line runs the whole word in this time, at an even pace
   let skipped = false, timers = [];
-  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const t0 = performance.now();
+  // ms may be a function, read just before it is due, so late font metrics still count
+  const at = (ms, fn) => {
+    if (typeof ms !== 'function') return timers.push(setTimeout(fn, ms));
+    const guess = ms();
+    timers.push(setTimeout(() => { const left = ms() - (performance.now() - t0); left > 8 ? timers.push(setTimeout(fn, left)) : fn(); }, Math.max(0, guess - 250)));
+  };
 
   function finish() {
     intro.classList.add('is-gone');
@@ -57,13 +63,15 @@
   addEventListener('keydown', skip, { once: true });
   intro.addEventListener('click', skip, { once: true });
 
-  // 1. type the letters in, the line filling with them
-  // the line glides toward each letter, and the letter appears as the line reaches it
-  if (bar) bar.style.transition = `transform ${STEP}ms linear`;
-  STOPS.forEach((_, i) => {
-    const p = () => STOPS[i];
-    at(LOGO_START + i * STEP, () => { bar.style.transform = `scaleX(${p() / 100})`; });
-    at(LOGO_START + (i + 1) * STEP, () => { img.style.clipPath = `inset(0 ${100 - p()}% 0 0)`; });
+  // 1. the line glides across in one even sweep, and each letter fades up, rises and sharpens
+  //    as the line reaches it, so neighbouring letters overlap and the word builds without jumps
+  img.style.clipPath = 'none';
+  if (bar) {
+    bar.style.transition = `transform ${SPAN}ms linear`;
+    at(LOGO_START, () => { bar.style.transform = 'scaleX(1)'; });
+  }
+  chars.forEach((c, i) => {
+    at(() => LOGO_START + STARTS[i] * SPAN - 60, () => c.classList.add('is-in'));
   });
   // 0. the DAV logo is drawn like a pencil: the arc first, then the arrow, one stroke after another,
   //    with a glowing pencil point riding the end of the line. Driven here (not by CSS) so it starts
